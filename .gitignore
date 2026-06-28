@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------------------
+# Startup Security Audit Engine - root .gitignore
+# ---------------------------------------------------------------------------
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Environment / secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# ----- Python (backend / workers / ai) -----
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+dist/
+build/
+.coverage
+coverage.xml
+htmlcov/
+
+# ----- Node / Next.js (frontend) -----
+node_modules/
+.next/
+out/
+.turbo/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+coverage/
+
+# ----- Terraform (infrastructure) -----
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# ----- Logs / temp -----
+*.log
+tmp/
+.cache/

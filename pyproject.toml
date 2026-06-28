@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# ---------------------------------------------------------------------------
+# sace-shared: the cross-cutting, provider-neutral domain contracts shared by
+# the backend (and frontend, via its TypeScript mirror).
+#
+# This distribution is rooted at the repository root because the package is
+# imported as the top-level `shared` package (e.g. `from shared.schemas import
+# Finding`). It is intentionally dependency-free.
+#
+# Note: the [tool.pytest.ini_options] below defines an AGGREGATE test runner so
+# `pytest` invoked from the repo root collects every package's suite in one
+# pass. Running pytest from inside a package directory (e.g. `cd backend &&
+# pytest`) still uses that package's own pyproject as the rootdir, because
+# pytest stops at the closest config file containing a pytest section.
+# ---------------------------------------------------------------------------
+[project]
+name = "sace-shared"
+version = "0.1.0"
+description = "Startup Security Audit Engine - shared provider-neutral domain contracts"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+# Explicit package list (rather than auto-discovery) so the build never scans
+# sibling packages or the local virtual environment.
+packages = ["shared", "shared.schemas"]
+
+[tool.pytest.ini_options]
+# Aggregate runner: collect all package suites from the repo root.
+testpaths = ["backend/tests", "testing/tests"]
+pythonpath = ["."]
+# importlib mode gives each test module a unique fully-qualified name so the
+# identically named test files across packages never collide on collection.
+addopts = "-ra --import-mode=importlib"
